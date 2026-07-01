@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Book Session";
+}
+
+<div class="container mt-4">
+    <h2>Book Session</h2>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Member</label>
+            <select name="memberId" asp-items="ViewBag.Members" class="form-select">
+                <option value="">-- Select Member --</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Future Session</label>
+            <select name="sessionId" asp-items="ViewBag.Sessions" class="form-select">
+                <option value="">-- Select Session --</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Book</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </form>
+</div>

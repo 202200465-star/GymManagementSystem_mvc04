@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="hero-card">
+    <h1>Train Hard. Manage Smart.</h1>
+    <p>
+        Welcome to PowerFit Gym Management System. Manage members, trainers,
+        sessions, bookings, memberships, and plans from one professional dashboard.
+    </p>
+
+    <div class="hero-actions">
+        <a asp-controller="Member" asp-action="Create" class="btn-gym">
+            Add New Member
+        </a>
+
+        <a asp-controller="Session" asp-action="Create" class="btn-soft">
+            Create Session
+        </a>
+
+        <a asp-controller="MemberSession" asp-action="Create" class="btn-soft">
+            Book Session
+        </a>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <a asp-controller="Member" asp-action="Index" class="text-decoration-none">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <h3>Members</h3>
+            <p>Manage gym members</p>
+        </div>
+    </a>
+
+    <a asp-controller="Trainer" asp-action="Index" class="text-decoration-none">
+        <div class="stat-card">
+            <div class="stat-icon">💪</div>
+            <h3>Trainers</h3>
+            <p>Manage trainers and specialties</p>
+        </div>
+    </a>
+
+    <a asp-controller="Session" asp-action="Index" class="text-decoration-none">
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <h3>Sessions</h3>
+            <p>Organize session schedules</p>
+        </div>
+    </a>
+
+    <a asp-controller="Plan" asp-action="Index" class="text-decoration-none">
+        <div class="stat-card">
+            <div class="stat-icon">💳</div>
+            <h3>Plans</h3>
+            <p>Manage membership plans</p>
+        </div>
+    </a>
+</div>
+
+<div class="row mt-4 g-4">
+    <div class="col-lg-8">
+        <div class="gym-card">
+            <h4 class="mb-3">Quick Management</h4>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <a asp-controller="MemberPlan" asp-action="Create" class="btn btn-primary w-100 py-3">
+                        Assign Plan to Member
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="MemberSession" asp-action="Create" class="btn btn-primary w-100 py-3">
+                        Create Booking
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="MemberSession" asp-action="GetMembersForUpcomingSession" class="btn btn-outline-light w-100 py-3">
+                        Upcoming Session Members
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-controller="MemberSession" asp-action="GetMembersForOngoingSessions" class="btn btn-outline-light w-100 py-3">
+                        Ongoing Session Members
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="gym-card">
+            <h4 class="mb-3">System Modules</h4>
+
+            <div class="d-flex flex-column gap-2">
+                <span class="badge-active">Members Management</span>
+                <span class="badge-active">Trainer Scheduling</span>
+                <span class="badge-active">Session Booking</span>
+                <span class="badge-active">Membership Plans</span>
+                <span class="badge-active">Attendance Tracking</span>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,95 @@
+﻿@model IEnumerable<GymManagementSystem.ViewModels.BookingViewModel>
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Session Bookings</h2>
+        <a asp-action="Create" class="btn btn-primary">Book Session</a>
+    </div>
+
+    <div class="mb-3">
+        <a asp-action="GetMembersForUpcomingSession" class="btn btn-outline-primary">
+            Members For Upcoming Session
+        </a>
+
+        <a asp-action="GetMembersForOngoingSessions" class="btn btn-outline-success">
+            Members For Ongoing Session
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Member</th>
+                <th>Session</th>
+                <th>Trainer</th>
+                <th>Category</th>
+                <th>Session Start</th>
+                <th>Booking Date</th>
+                <th>Attendance</th>
+                <th style="width: 230px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                var isFuture = booking.Session != null && booking.Session.StartDate > DateTime.Now;
+                var isOngoing = booking.Session != null &&
+                                booking.Session.StartDate <= DateTime.Now &&
+                                booking.Session.EndDate >= DateTime.Now;
+
+                <tr>
+                    <td>@booking.Member?.Name</td>
+                    <td>@booking.Session?.Description</td>
+                    <td>@booking.Session?.Trainer?.Name</td>
+                    <td>@booking.Session?.Category?.CategoryName</td>
+                    <td>@booking.Session?.StartDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@booking.BookingDate.ToShortDateString()</td>
+                    <td>
+                        @if (booking.IsAttended)
+                        {
+                            <span class="badge bg-success">Attended</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Not Attended</span>
+                        }
+                    </td>
+                    <td>
+                        @if (isFuture)
+                        {
+                            <form asp-action="Cancel" asp-route-id="@booking.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                            </form>
+                        }
+
+                        @if (isOngoing && !booking.IsAttended)
+                        {
+                            <form asp-action="MarkAttendance" asp-route-id="@booking.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-success btn-sm">Attend</button>
+                            </form>
+                        }
+
+                        @if (!isFuture && !isOngoing)
+                        {
+                            <span class="text-muted">No action</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

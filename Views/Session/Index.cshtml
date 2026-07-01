@@ -1,0 +1,55 @@
+﻿@model IEnumerable<GymManagementSystem.ViewModels.SessionViewModel>
+
+@{
+    ViewData["Title"] = "Sessions";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Sessions</h2>
+        <a asp-action="Create" class="btn btn-primary">Create Session</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Description</th>
+                <th>Trainer</th>
+                <th>Category</th>
+                <th>Capacity</th>
+                <th>Start</th>
+                <th>End</th>
+                <th style="width: 260px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var session in Model)
+            {
+                <tr>
+                    <td>@session.Description</td>
+                    <td>@session.Trainer?.Name</td>
+                    <td>@session.Category?.CategoryName</td>
+                    <td>@session.Capacity</td>
+                    <td>@session.StartDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@session.EndDate.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@session.Id" class="btn btn-info btn-sm">Details</a>
+                        <a asp-action="Edit" asp-route-id="@session.Id" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@session.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

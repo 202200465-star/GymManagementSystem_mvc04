@@ -1,0 +1,145 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    Func<string, string> active = c =>
+        string.Equals(controller, c, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gym Management System</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body class="gym-app">
+
+    <button class="sidebar-toggle" id="sidebarToggle">
+        ☰
+    </button>
+
+    <aside class="gym-sidebar" id="gymSidebar">
+        <div class="brand-box">
+            <div class="brand-icon">🏋️</div>
+            <div>
+                <h4>PowerFit</h4>
+                <span>Gym Admin</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a asp-controller="Home" asp-action="Index" class="nav-link @(active("Home"))">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a asp-controller="Member" asp-action="Index" class="nav-link @(active("Member"))">
+                <span>👥</span> Members
+            </a>
+
+            <a asp-controller="Trainer" asp-action="Index" class="nav-link @(active("Trainer"))">
+                <span>💪</span> Trainers
+            </a>
+
+            <a asp-controller="Session" asp-action="Index" class="nav-link @(active("Session"))">
+                <span>📅</span> Sessions
+            </a>
+
+            <a asp-controller="Plan" asp-action="Index" class="nav-link @(active("Plan"))">
+                <span>💳</span> Plans
+            </a>
+
+            <a asp-controller="MemberPlan" asp-action="Index" class="nav-link @(active("MemberPlan"))">
+                <span>⭐</span> Memberships
+            </a>
+
+            <a asp-controller="MemberSession" asp-action="Index" class="nav-link @(active("MemberSession"))">
+                <span>🎟️</span> Bookings
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="small text-muted">Logged in as</div>
+            <div class="fw-bold">@User.Identity?.Name</div>
+        </div>
+    </aside>
+
+    <div class="gym-main">
+        <header class="gym-topbar">
+            <div>
+                <h5>@ViewData["Title"]</h5>
+                <p>Manage your gym operations professionally</p>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search..." />
+                </div>
+
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <form asp-area="Identity"
+                          asp-page="/Account/Logout"
+                          asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                          method="post"
+                          class="m-0">
+                        <button type="submit" class="btn btn-outline-light btn-sm">
+                            Logout
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-area="Identity"
+                       asp-page="/Account/Login"
+                       class="btn btn-outline-light btn-sm">
+                        Login
+                    </a>
+
+                    <a asp-area="Identity"
+                       asp-page="/Account/Register"
+                       class="btn btn-primary btn-sm">
+                        Register
+                    </a>
+                }
+            </div>
+        </header>
+
+        <main class="gym-content">
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success gym-alert">
+                    ✅ @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger gym-alert">
+                    ⚠️ @TempData["Error"]
+                </div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const sidebarToggle = document.getElementById("sidebarToggle");
+        const sidebar = document.getElementById("gymSidebar");
+
+        sidebarToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("show");
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

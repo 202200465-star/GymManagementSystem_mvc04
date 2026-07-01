@@ -1,0 +1,20 @@
+﻿@model GymManagementSystem.ViewModels.HealthRecordViewModel
+@{
+    ViewData["Title"] = "Health Record";
+}
+
+<div class="container mt-4">
+    <h2>Health Record</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <p><strong>Height:</strong> @Model.Height cm</p>
+            <p><strong>Weight:</strong> @Model.Weight kg</p>
+            <p><strong>Blood Type:</strong> @Model.BloodType</p>
+            <p><strong>Note:</strong> @Model.Note</p>
+            <p><strong>Last Update:</strong> @Model.LastUpdate.ToShortDateString()</p>
+
+            <a asp-action="MemberDetails" asp-route-id="@Model.MemberId" class="btn btn-primary">Back</a>
+        </div>
+    </div>
+</div>

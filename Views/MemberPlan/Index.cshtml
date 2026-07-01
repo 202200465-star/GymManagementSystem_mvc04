@@ -1,0 +1,70 @@
+﻿@model IEnumerable<GymManagementSystem.ViewModels.MembershipViewModel>
+@{
+    ViewData["Title"] = "Memberships";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Memberships</h2>
+        <a asp-action="Create" class="btn btn-primary">Assign Plan to Member</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Member</th>
+                <th>Plan</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Status</th>
+                <th style="width: 150px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var membership in Model)
+            {
+                var isActive = membership.EndDate > DateTime.Now;
+
+                <tr>
+                    <td>@membership.Member?.Name</td>
+                    <td>@membership.Plan?.Name</td>
+                    <td>@membership.StartDate.ToShortDateString()</td>
+                    <td>@membership.EndDate.ToShortDateString()</td>
+                    <td>
+                        @if (isActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Expired</span>
+                        }
+                    </td>
+                    <td>
+                        @if (isActive)
+                        {
+                            <form asp-action="Cancel" asp-route-id="@membership.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No action</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<GymManagementSystem.Models.Booking>
+
+@{
+    ViewData["Title"] = "Ongoing Session Members";
+}
+
+<div class="container mt-4">
+    <h2>Members For Ongoing Session</h2>
+
+    <form asp-action="GetMembersForOngoingSessions" method="get" class="mb-3">
+        <label class="form-label">Select Ongoing Session</label>
+        <select name="sessionId" asp-items="ViewBag.Sessions" class="form-select">
+            <option value="">-- Select Session --</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary mt-2">Search</button>
+        <a asp-action="Index" class="btn btn-secondary mt-2">Back</a>
+    </form>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Member</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Attendance</th>
+                <th>Booking Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.Member?.Name</td>
+                    <td>@booking.Member?.Email</td>
+                    <td>@booking.Member?.Phone</td>
+                    <td>
+                        @if (booking.IsAttended)
+                        {
+                            <span class="badge bg-success">Attended</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Not Attended</span>
+                        }
+                    </td>
+                    <td>@booking.BookingDate.ToShortDateString()</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

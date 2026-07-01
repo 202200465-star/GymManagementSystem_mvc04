@@ -1,0 +1,24 @@
+﻿@model GymManagementSystem.ViewModels.SessionViewModel
+@{
+    ViewData["Title"] = "Session Details";
+}
+
+<div class="container mt-4">
+    <h2>Session Details</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>@Model.Description</h4>
+
+            <p><strong>Trainer:</strong> @Model.Trainer?.Name</p>
+            <p><strong>Category:</strong> @Model.Category?.CategoryName</p>
+            <p><strong>Capacity:</strong> @Model.Capacity</p>
+            <p><strong>Start Date:</strong> @Model.StartDate.ToString("yyyy-MM-dd HH:mm")</p>
+            <p><strong>End Date:</strong> @Model.EndDate.ToString("yyyy-MM-dd HH:mm")</p>
+            <p><strong>Bookings Count:</strong> @(Model.Bookings?.Count ?? 0)</p>
+
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+</div>
